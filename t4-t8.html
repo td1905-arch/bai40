@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Tổng hợp bài tập T4 - T8</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 720px;
+      margin: 24px auto;
+      padding: 0 16px 60px;
+      line-height: 1.5;
+      background-color: #ffffff;
+      color: #0f172a;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    section.bai-tap {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      background: #f8fafc;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+    h2 {
+      margin-top: 0;
+      color: #1e3a8a;
+    }
+    button {
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    input {
+      padding: 6px 10px;
+    }
+
+    /* Dark Mode trên <body> */
+    body.dark {
+      background-color: #0f172a;
+      color: #f1f5f9;
+    }
+    body.dark section.bai-tap {
+      background: #1e293b;
+      border-color: #334155;
+    }
+    body.dark h2,
+    body.dark h3 {
+      color: #93c5fd;
+    }
+  </style>
+</head>
+<body>
+  <h1>Tổng hợp bài tập T4 – T8</h1>
+
+  <!-- T4 -->
+  <section class="bai-tap">
+    <h2>Bài T4: Chuyển đổi Dark Mode</h2>
+    <p id="t4-status">Trạng thái hiện tại: Light Mode</p>
+    <button id="t4-btn">Đổi Dark / Light Mode</button>
+  </section>
+
+  <!-- T5 -->
+  <section class="bai-tap">
+    <h2>Bài T5: Đồng hồ đếm ngược</h2>
+    <div id="t5-countdown" style="font-size: 24px; font-weight: bold; margin-bottom: 8px;">10</div>
+    <button id="t5-btn">Bắt đầu</button>
+  </section>
+
+  <!-- T6 -->
+  <section class="bai-tap">
+    <h2>Bài T6: Kiểm tra số chẵn/lẻ</h2>
+    <input type="number" id="t6-input" placeholder="Nhập một số nguyên">
+    <button id="t6-btn">Kiểm tra</button>
+    <p id="t6-result"></p>
+  </section>
+
+  <!-- T7 -->
+  <section class="bai-tap">
+    <h2>Bài T7: Tính tổng mảng</h2>
+    <p id="t7-array"></p>
+    <p id="t7-sum"></p>
+  </section>
+
+  <!-- T8 -->
+  <section class="bai-tap">
+    <h2>Bài T8: Tạo bảng cửu chương</h2>
+    <div id="t8-table"></div>
+  </section>
+
+  <script>
+    // --- T4 ---
+    {
+      const btn = document.getElementById("t4-btn");
+      const status = document.getElementById("t4-status");
+
+      btn.addEventListener("click", () => {
+        const isDark = document.body.classList.toggle("dark");
+        status.textContent = isDark
+          ? "Trạng thái hiện tại: Dark Mode"
+          : "Trạng thái hiện tại: Light Mode";
+      });
+    }
+
+    // --- T5 ---
+    {
+      let timerId = null;
+      const btn = document.getElementById("t5-btn");
+      const display = document.getElementById("t5-countdown");
+
+      btn.addEventListener("click", () => {
+        clearInterval(timerId);
+        let giay = 10;
+        display.textContent = giay;
+
+        timerId = setInterval(() => {
+          giay--;
+          if (giay >= 0) display.textContent = giay;
+if (giay <= 0) {
+            clearInterval(timerId);
+            display.textContent = "Hết giờ (0)!";
+          }
+        }, 1000);
+      });
+    }
+
+    // --- T6 ---
+    {
+      const input = document.getElementById("t6-input");
+      const btn = document.getElementById("t6-btn");
+      const result = document.getElementById("t6-result");
+
+      btn.addEventListener("click", () => {
+        const val = input.value;
+        if (val === "") {
+          result.textContent = "Vui lòng nhập một số!";
+          return;
+        }
+        const so = Number(val);
+        if (!Number.isInteger(so)) {
+          result.textContent = "Vui lòng nhập số nguyên!";
+          return;
+        }
+        result.textContent = so % 2 === 0 ? "Số chẵn" : "Số lẻ";
+      });
+    }
+
+    // --- T7 ---
+    {
+      const numbers = [1, 5, 10, 2];
+      let tong = 0;
+      for (let i = 0; i < numbers.length; i++) {
+        tong += numbers[i];
+      }
+      document.getElementById("t7-array").textContent = "Mảng: [" + numbers.join(", ") + "]";
+      document.getElementById("t7-sum").textContent = "Tổng các phần tử: " + tong;
+    }
+
+    // --- T8 ---
+    {
+      const n = 7;
+      const container = document.getElementById("t8-table");
+      let html = `<h3>Bảng cửu chương ${n}</h3>`;
+      for (let i = 1; i <= 10; i++) {
+        html += `${n} x ${i} = ${n * i}<br>`;
+      }
+      container.innerHTML = html;
+    }
+  </script>
+</body>
+</html>

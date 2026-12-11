@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Tổng hợp bài tập K4 - K8</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 820px; margin: 24px auto; padding: 0 16px 120px; line-height: 1.5; }
+    section.bai-tap { border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px 20px; margin-bottom: 24px; background: #f8fafc; }
+    h2 { margin-top: 0; color: #1e3a8a; }
+
+    /* K4 */
+    .k4-pag button { margin: 3px; padding: 5px 10px; cursor: pointer; }
+    .k4-pag button.active { background: #2563eb; color: #fff; border: none; }
+
+    /* K5 */
+    .k5-arena { position: relative; height: 240px; border: 2px dashed #94a3b8; border-radius: 8px; background: #fff; overflow: hidden; }
+    #k5-box {
+      width: 110px; height: 110px; background: #16a34a; color: #fff;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      border-radius: 10px; position: absolute; top: 20px; left: 20px;
+      cursor: grab; user-select: none;
+    }
+    #k5-box:active { cursor: grabbing; }
+
+    /* K6 */
+    .k6-arena { position: relative; height: 220px; border: 2px dashed #94a3b8; border-radius: 8px; background: #fff; overflow: hidden; }
+    #k6-box {
+      width: 76px; height: 76px; background: #ea580c; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 8px; position: absolute; top: 70px; left: 40px;
+      transition: top 0.08s ease;
+    }
+
+    /* K7 */
+    .k7-hero {
+      position: relative; height: 220px; overflow: hidden; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; color: #fff;
+    }
+    .k7-bg {
+      position: absolute; inset: -60px 0;
+      background: linear-gradient(135deg, #1e3a8a, #7c3aed);
+      will-change: transform; z-index: 0;
+    }
+    .k7-content {
+      position: relative; z-index: 1; text-align: center; padding: 14px 20px;
+      background: rgba(0, 0, 0, 0.35); border-radius: 8px;
+    }
+
+    /* K8 */
+    .k8-field { margin-bottom: 10px; }
+    .k8-field label { display: block; font-weight: bold; margin-bottom: 4px; }
+    .k8-field input { width: 100%; max-width: 320px; padding: 7px 10px; }
+    .k8-btn { padding: 8px 14px; background: #2563eb; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+    #k8-result { margin-top: 10px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Tổng hợp bài tập K4 – K8</h1>
+
+  <!-- K4 -->
+  <section class="bai-tap">
+    <h2>Bài K4: Phân trang danh sách</h2>
+    <ul id="k4-list"></ul>
+    <div id="k4-pag" class="k4-pag"></div>
+  </section>
+
+  <!-- K5 -->
+  <section class="bai-tap">
+    <h2>Bài K5: Kéo thả (Drag and Drop)</h2>
+    <div id="k5-arena" class="k5-arena">
+      <div id="k5-box">Kéo thả mình</div>
+    </div>
+  </section>
+
+  <!-- K6 -->
+  <section class="bai-tap">
+    <h2>Bài K6: Xử lý sự kiện bàn phím</h2>
+<p>Nhấn phím <strong>Mũi tên Lên</strong> hoặc <strong>Mũi tên Xuống</strong> để di chuyển khối.</p>
+    <div id="k6-arena" class="k6-arena">
+      <div id="k6-box">Khối</div>
+    </div>
+  </section>
+
+  <!-- K7 -->
+  <section class="bai-tap">
+    <h2>Bài K7: Hiệu ứng Parallax Scrolling</h2>
+    <div class="k7-hero">
+      <div id="k7-bg" class="k7-bg"></div>
+      <div class="k7-content">
+        <h3>Parallax Hero</h3>
+        <p>Cuộn trang lên xuống để thấy lớp nền dịch chuyển.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- K8 -->
+  <section class="bai-tap">
+    <h2>Bài K8: Tính chỉ số BMI và phân loại</h2>
+    <div class="k8-field">
+      <label for="k8-weight">Cân nặng (kg):</label>
+      <input type="number" id="k8-weight" step="0.1" placeholder="Ví dụ: 55">
+    </div>
+    <div class="k8-field">
+      <label for="k8-height">Chiều cao (m):</label>
+      <input type="number" id="k8-height" step="0.01" placeholder="Ví dụ: 1.65">
+    </div>
+    <button id="k8-btn" class="k8-btn">Tính BMI</button>
+    <div id="k8-result"></div>
+  </section>
+
+  <script>
+    // --- K4 ---
+    {
+      const totalItems = 50, perPage = 10;
+      const totalPages = Math.ceil(totalItems / perPage);
+      let currentPage = 1;
+      const items = Array.from({ length: totalItems }, (_, i) => `Mục số ${i + 1}`);
+      const listEl = document.getElementById("k4-list");
+      const pagEl = document.getElementById("k4-pag");
+
+      function renderPage(page) {
+        currentPage = page;
+        const start = (page - 1) * perPage;
+        listEl.innerHTML = items.slice(start, start + perPage).map(x => `<li>${x}</li>`).join("");
+        pagEl.innerHTML = "";
+        for (let i = 1; i <= totalPages; i++) {
+          const btn = document.createElement("button");
+          btn.textContent = i;
+          if (i === currentPage) btn.classList.add("active");
+          btn.onclick = () => renderPage(i);
+          pagEl.appendChild(btn);
+        }
+      }
+      renderPage(1);
+    }
+
+    // --- K5 ---
+    {
+      const box = document.getElementById("k5-box");
+      const arena = document.getElementById("k5-arena");
+      let isDragging = false, offsetX = 0, offsetY = 0;
+
+      box.addEventListener("mousedown", (e) => {
+        isDragging = true;
+        const rect = box.getBoundingClientRect();
+        offsetX = e.clientX - rect.left;
+        offsetY = e.clientY - rect.top;
+      });
+
+      document.addEventListener("mousemove", (e) => {
+        if (!isDragging) return;
+        const arenaRect = arena.getBoundingClientRect();
+        let x = e.clientX - arenaRect.left - offsetX;
+        let y = e.clientY - arenaRect.top - offsetY;
+        x = Math.max(0, Math.min(x, arena.clientWidth - box.offsetWidth));
+        y = Math.max(0, Math.min(y, arena.clientHeight - box.offsetHeight));
+        box.style.left = x + "px";
+        box.style.top = y + "px";
+      });
+document.addEventListener("mouseup", () => { isDragging = false; });
+    }
+
+    // --- K6 ---
+    {
+      const box = document.getElementById("k6-box");
+      const arena = document.getElementById("k6-arena");
+      let posY = 70;
+      const step = 15;
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+          e.preventDefault();
+          posY += (e.key === "ArrowUp") ? -step : step;
+          posY = Math.max(0, Math.min(posY, arena.clientHeight - box.offsetHeight));
+          box.style.top = posY + "px";
+        }
+      });
+    }
+
+    // --- K7 ---
+    {
+      const bg = document.getElementById("k7-bg");
+      window.addEventListener("scroll", () => {
+        const offset = (window.scrollY * 0.25) % 60;
+        bg.style.transform = `translateY(${offset}px)`;
+      });
+    }
+
+    // --- K8 ---
+    {
+      document.getElementById("k8-btn").addEventListener("click", () => {
+        const weight = parseFloat(document.getElementById("k8-weight").value);
+        const height = parseFloat(document.getElementById("k8-height").value);
+        const resultEl = document.getElementById("k8-result");
+
+        if (!weight || !height || weight <= 0 || height <= 0) {
+          resultEl.textContent = "Vui lòng nhập cân nặng và chiều cao hợp lệ!";
+          return;
+        }
+        const bmi = weight / (height * height);
+        const category = bmi < 18.5 ? "Thiếu cân" : (bmi < 25 ? "Bình thường" : "Thừa cân");
+        resultEl.textContent = `BMI của bạn: ${bmi.toFixed(2)} — Phân loại: ${category}`;
+      });
+    }
+  </script>
+</body>
+</html>
